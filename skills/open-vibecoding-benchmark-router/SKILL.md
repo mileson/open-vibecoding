@@ -5,11 +5,9 @@ description: 当用户需要借鉴外部产品、公开仓库或技术做法来�
 
 # Open VibeCoding Benchmark Router
 
-## 概览
+当用户要求最佳实践、benchmark、对标、参考设计、产品优化、CLI 优化、Agent harness 优化、AI code review / PR review harness、上下文工程、提示词工程或图标资源时，先判断外部证据能否改变当前决策。
 
-这份 skill 负责把“最佳实践 / 对标 / benchmark / 参考产品 / prompt engineering / Agent harness / context engineering / CLI skill 体系优化 / 图标资源”类请求先路由到合适的证据源，再把结论落回 Open VibeCoding 的生成规则、skills、hooks、CLI 或测试。
-
-它不是长文资料库，也不是外部项目复刻器。它的职责是：先判断该参考谁、怎么查、查到什么程度够用，然后再进入 Open VibeCoding 的设计和修改。
+评估上下文或 Skill 的贡献时，读[暴露与归因](references/decision-cases.json)，用实际输入和使用证据约束结论。仅分析本地实验时无需外部对标。
 
 ## 核心原则
 
@@ -28,9 +26,9 @@ description: 当用户需要借鉴外部产品、公开仓库或技术做法来�
 
 ## 路由流程
 
-1. 先识别优化对象：Open VibeCoding 产品/PRD 流程、CLI、skill 体系、长程任务、通用 harness、AI code review / PR review harness、context engineering、prompt engineering、图标资源或图标实现库。
-2. 读取当前工作区证据：`.open-vibecoding/`、`.open-vibecoding/benchmarks/index.md`、`.open-vibecoding/benchmarks/sources.yaml`、`AGENTS.md`、repo-local skills、生成的 `.codex/.claude/.cursor` 引导和相关源码。
-3. 选择最小足够的外部证据源：公开 GitHub 仓库走 DeepWiki；第三方工具、SDK、CLI 或官方 API 用 Context7；产品官方文档、工程博客和一手资料用官方来源。
+1. 先识别优化对象：产品诊断、交互设计、研发、测试、Vibe Coding 增强、CLI、skill 体系或具体工具能力。
+2. 读取当前工作区证据：`.open-vibecoding/`、`.open-vibecoding/benchmarks/index.md`、`.open-vibecoding/benchmarks/sources.yaml`、`AGENTS.md`、repo-local skills、当前客户端项目引导和相关源码。
+3. 本地事实足够时直接验证。还需外部依据时选择最小足够的证据源：公开 GitHub 仓库走 DeepWiki；第三方工具、SDK、CLI 或官方 API 用 Context7；产品官方文档、工程博客和一手资料用官方来源。
 4. 形成 Open VibeCoding 设计判断时，明确区分已证实事实、从来源归纳出的设计原则，以及对本项目的推断。
 5. 用分析维度提炼可迁移原则，避免照搬表面功能。
 6. 如果任务变成大量参考项目行为挖掘、长时间覆盖或需求补全，再路由到 `$open-vibecoding-discovery-loop` 承接持续调研。
@@ -55,8 +53,9 @@ description: 当用户需要借鉴外部产品、公开仓库或技术做法来�
 
 ## Source Map
 
-- Open VibeCoding / PRD 设计对标：`obra/superpowers`、`Fission-AI/OpenSpec`。
-- 创业验证 / 需求收口透镜：`slavingia/skills`，重点吸收 community-first、10 specific people、current workaround as competition、Magic Piece of Paper、spreadsheet / no-code first、automate-one-step-at-a-time、forms and lists / CRUD first、build for today's customers not hypothetical future ones、avoid irreversible decisions、one-thing MVP、weekend test、3-of-10 payment proof、10+ paying before productize、first-customer circles、100 paying before launch、charge-from-day-one、customer-1 profitability、spend time before money、minimalist review 和 default alive，并优先按 `find-community -> validate-idea -> processize -> mvp -> first-customers -> pricing -> marketing-plan -> grow-sustainably -> company-values -> minimalist-review` 的时序来落地。
+- `Fission-AI/OpenSpec`：适合对标 spec 驱动变更流程、change lifecycle、spec 与 execution artifact 分层、动态 agent 指令组装和验证门禁。
+- `obra/superpowers`：适合对标 mandatory skill routing、多平台适配、轻量 bootstrap、worktree/subagent 协作和 skill 深浅分层。
+- `slavingia/skills`：适合对标 0 到 1 验证、community-first、manual-first delivery、spreadsheet / no-code first、one-thing MVP、付费验证和可逆决策；只吸收适合当前产品诊断的原则，不据此强制创建 PRD。
 - CLI 与 skill 体系对标：`larksuite/cli`、`anthropics/skills`、Claude Skills 官方文档、Claude Code Skills 官方文档。
 - 长程 Agent 任务：Anthropic long-running agents harness 工程文章。
 - 通用 harness：OpenAI harness engineering、LangChain agent harness anatomy。
@@ -78,10 +77,10 @@ description: 当用户需要借鉴外部产品、公开仓库或技术做法来�
 
 ## 设计输出
 
-- 给出 Open VibeCoding 应该内置什么、生成什么、路由什么、保留什么门禁。
-- 如果来源本质上在讲 0 到 1 验证或创业判断，优先把“社区契合 -> 当前替代与痛点证据 -> 手工/表单/no-code 桥接 -> 付费验证 -> 单步自动化 / 最轻产品壳 -> 产品化门槛 -> 增长纪律”落到 requirement-intake、brainstorm、PRD 模板和 hook 提示里，而不是只加一条灵感备注。
+- 给出 Open VibeCoding 应该内置什么、按场景路由什么，以及哪些证据确实值得保留。
+- 如果来源讲 0 到 1 验证或创业判断，把“社区契合 -> 当前替代与痛点证据 -> 手工/表单/no-code 桥接 -> 付费验证 -> 产品化门槛 -> 增长纪律”作为产品诊断策略，不生成固定 PRD 模板。
 - 优先把结论落到 `CANONICAL_SKILLS`、repo-local skills、AGENTS/CLAUDE/Cursor 生成规则、hooks 或测试，而不是停留在口头建议。
-- 不把外部项目整包复制进 Open VibeCoding；只吸收可验证的路由、生成、门禁、状态承接和用户体验原则。
+- 不把外部项目整包复制进 Open VibeCoding；只吸收可验证的诊断、路由、工具增强和用户体验原则。
 - 需要显式说明时，简短写出参考了哪个来源、借鉴点、适用原因、不照搬边界，以及落到当前任务的具体决策。
 
 ## Stop Rule

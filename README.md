@@ -17,7 +17,7 @@
 需要 Node.js 20.19 或更高版本，以及你平时使用的编码 Agent。在项目目录运行：
 
 ```sh
-npm install -g https://github.com/mileson/open-vibecoding/releases/download/v0.4.7/open-vibecoding-0.4.7.tgz
+npm install -g https://github.com/mileson/open-vibecoding/releases/download/v0.4.8/open-vibecoding-0.4.8.tgz
 open-vibecoding init .
 ```
 

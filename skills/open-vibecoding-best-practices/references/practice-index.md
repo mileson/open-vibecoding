@@ -21,3 +21,25 @@
 | 修过的问题又发生，仍需重新索要日志；优化后难以确认哪里更快 | 主动评估复发诊断盲区，按需补日志与耗时证据并实际读回 | open-vibecoding-diagnostic-readiness |
 
 这些主题表示已有方法，不表示当前项目已执行或验证。外部 API、版本与工具用法仍需本轮证据；缺少工具时选择可行方法并说明未验证边界。
+
+## 按风险选择验证方法
+
+从下表找到维护该方法的 Skill，按它的相对路径读取 `references/decision-cases.json`。标识仅用于定位和去重。先用 when 和 boundary 判断是否适用，结合项目约定从 method、counterexample 和 verify 中选择能区分结果的做法。没有合适条目时直接按用户目标验证，不强制产出记录。
+
+| 要判断的问题 | 维护能力 | 条目标识 |
+| --- | --- | --- |
+| 日期与额度的归属 | `open-vibecoding-interaction-design` | `business-day` |
+| 最终采用的内容与后台同步 | `open-vibecoding-feature-implementation` | `adopted-revision` |
+| 失败后的恢复条件 | `open-vibecoding-resource-efficiency` | `capacity-recovery` |
+| 媒体原件与接收结果 | `open-vibecoding-test-strategy` | `media-receipt` |
+| 新增、更新与重复执行 | `open-vibecoding-test-strategy` | `business-delta` |
+| 共享存储的写入归属 | `open-vibecoding-resource-efficiency` | `exclusive-writer` |
+| 实际视口与布局切换 | `open-vibecoding-visual-refinement` | `responsive-transition` |
+| 第三方界面与底层能力 | `open-vibecoding-feature-implementation` | `integration-surface` |
+| 运行现场的性能归因 | `open-vibecoding-debugging` | `reversible-attribution` |
+| 可见、可操作与最终呈现 | `open-vibecoding-test-strategy` | `time-to-usable` |
+| 分页列表的关联数据量 | `open-vibecoding-feature-implementation` | `nested-volume` |
+| 识别、出处与链接落点 | `open-vibecoding-test-strategy` | `source-destination` |
+| 指令与 Skill 的贡献 | `open-vibecoding-benchmark-router` | `context-attribution` |
+| 运动轨迹与帧间隔 | `open-vibecoding-visual-refinement` | `motion-continuity` |
+| 嵌套操作后的任务连续性 | `open-vibecoding-interaction-design` | `nested-continuity` |

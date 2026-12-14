@@ -13,7 +13,7 @@ Use it in an existing repository with Codex, Claude Code, Cursor, or Gemini CLI.
 You’ll need Node.js 20.19 or later and a coding agent you already use. Run these commands in your project directory.
 
 ```sh
-npm install -g https://github.com/mileson/open-vibecoding/releases/download/v0.4.7/open-vibecoding-0.4.7.tgz
+npm install -g https://github.com/mileson/open-vibecoding/releases/download/v0.4.8/open-vibecoding-0.4.8.tgz
 open-vibecoding init .
 ```
 
