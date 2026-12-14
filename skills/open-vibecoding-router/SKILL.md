@@ -5,6 +5,8 @@ description: Open VibeCoding 入口路由。按用户目标组合五个执行能
 
 # Open VibeCoding Router
 
+所选能力链接了场景规范时，按当前风险读取相关条目。结合项目约定判断适用性，用能暴露错误的反例选择验证方法，只报告实际获得的证据。无需逐项遍历或按示例固定参数。评估指令与 Skill 的效果时复用 `$open-vibecoding-benchmark-router`。
+
 用户直接描述目标；Agent 从当前会话、项目代码和必要证据判断用户想解决的问题及当前决策，再选择一个或多个子能力。不要写固定关键词表、正则命中器或跨能力域的强制阶段序列。已授权代码变更在研发域内采用实现行为、整理质量、工程收尾三个阶段，方法由内部代码质量能力维护。`open-vibecoding capabilities list|get|contract` 仅供 Agent 发现能力，不要求用户先选 `/from-idea` 等入口。
 
 | 当前需要作出的判断或完成的工作 | 独立子能力 |

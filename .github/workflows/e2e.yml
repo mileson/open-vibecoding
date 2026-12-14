@@ -68,12 +68,28 @@ jobs:
       setup-script: scripts/ci-e2e-photo-selection.sh
       cleanup-script: scripts/ci-e2e-photo-selection.sh
 
+  cases:
+    name: Skill decision cases
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test test/decision-cases.test.js
+
   required:
     name: E2E Required
-    needs: [selection, web, ios]
+    needs: [selection, web, ios, cases]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     env:
+      CASES_RESULT: ${{ needs.cases.result }}
       SELECTION_RESULT: ${{ needs.selection.result }}
       WEB_REQUIRED: ${{ needs.selection.outputs.web }}
       IOS_REQUIRED: ${{ needs.selection.outputs.ios }}
@@ -100,6 +116,7 @@ jobs:
                 failures=$((failures + 1)) ;;
             esac
           }
+          check_target "Skill decision cases" true "$CASES_RESULT"
           check_target Web "$WEB_REQUIRED" "$WEB_RESULT"
           check_target iOS "$IOS_REQUIRED" "$IOS_RESULT"
           [[ "$failures" -eq 0 ]]
