@@ -5,6 +5,8 @@ description: 当用户要求实现或改进界面视觉、素材、样式和前�
 
 # 视觉实现与对比
 
+实现界面文字时复用 `$open-vibecoding-ui-copywriting`，核对共用组件、动态文案与已有语言。
+
 涉及用户可见内容时，落实内部 `$open-vibecoding-public-content-boundary`：把制作过程、开发规则和实现解释隔离在成品之外；生成前区分可见文案与工作指令，交付前检查实际结果。保留必要业务反馈，用户明确要求时才在指定文档解释内部过程。
 
 本 Skill 负责把已明确的用户任务、交互规则和视觉方向落实为真实界面，再检查实现是否达到预期。流程与状态未定时用 `$open-vibecoding-interaction-design`；大界面仍需比较候选方向时用 `$open-vibecoding-visual-direction-review`。轻量样式优化不机械升级为三方向评审。

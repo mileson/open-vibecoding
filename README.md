@@ -17,7 +17,7 @@
 需要 Node.js 20.19 或更高版本，以及你平时使用的编码 Agent。在项目目录运行：
 
 ```sh
-npm install -g https://github.com/mileson/open-vibecoding/releases/download/v0.4.8/open-vibecoding-0.4.8.tgz
+npm install -g https://github.com/mileson/open-vibecoding/releases/download/v0.4.9/open-vibecoding-0.4.9.tgz
 open-vibecoding init .
 ```
 
@@ -36,6 +36,7 @@ Agent 会从项目指引找到适用的能力。已有 Open VibeCoding 的项目
 | --- | --- |
 | 判断注册流程哪里值得先改 | 用户问题、判断依据和可验证的改进方向 |
 | 给已有产品增加一个界面 | 沿用项目视觉语言的设计或实现，以及对照截图 |
+| 统一弹窗文案和操作 | 按控件用途检查副标题、按钮与反馈，复查其他入口和已有语言 |
 | 实现功能或排查故障 | 代码改动、关键取舍与验证结果 |
 | 验收菜单、表单或跨端流程 | 测试用例、实跑结果和可追溯证据 |
 | 让 Agent 参考已有项目规范 | 带本地行号或飞书原文链接的知识引用 |

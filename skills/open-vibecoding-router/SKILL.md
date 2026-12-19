@@ -21,6 +21,7 @@ description: Open VibeCoding 入口路由。按用户目标组合五个执行能
 | 设计任务流程与状态；生成单张界面效果图或比较多个方向（包括仅生图、不写代码）；按参考实施并视觉验收 | `$open-vibecoding-interaction-design`、`$open-vibecoding-visual-direction-review`、`$open-vibecoding-frontend-design` |
 | 为已有产品设计新界面、弹窗、组件或效果图，需要融入项目原有风格 | 内部 `$open-vibecoding-design-context`；主动查看目标界面和样式组件，把实际参考带入生成，交付前自查，不等用户提醒 |
 | 界面或效果图显得杂乱、层级不清，或需要判断视觉调整是否帮助用户理解与操作 | 内部 `$open-vibecoding-visual-refinement`；继承项目风格，按问题整理层级、对齐、空间、字体、色彩与图标，核对业务含义和实际结果 |
+| 设计、出图、实现或复核产品界面上的文字 | 内部 `$open-vibecoding-ui-copywriting`；按语言和控件角色核对标点、对象、动作及结果。文案、样式、交互发现问题时，复查同类入口及状态，按授权处理 |
 | 生成或修改用户会看到的界面、效果图、文案与导出内容 | 内部 `$open-vibecoding-public-content-boundary`；隔离制作过程与内部规则，生成前约束、交付前查看实际结果，保留必要业务反馈 |
 | 实现明确目标；定位并修复故障；在保持行为下改善结构 | `$open-vibecoding-feature-implementation`、`$open-vibecoding-debugging`、`$open-vibecoding-refactoring` |
 | 在已有 FastAPI 服务中按接口约定新增或扩展端点，沿用现有权限与数据访问规则 | `$open-vibecoding-backend-fastapi-endpoint-creator` |

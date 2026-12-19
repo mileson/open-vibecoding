@@ -75,3 +75,22 @@ test('decision cases are indexed once, linked, installed and repairable', async 
   assert.ok(updated.ok, JSON.stringify(updated.doctor.errors));
   assert.equal(await fs.readFile(paths[0], 'utf8'), original);
 });
+
+test('UI guidance covers the three independent rule groups and five acceptance risks', async () => {
+  const groups = [
+    ['ui-copywriting', ['句号', '关闭', '对象', '术语', '时间', '去向', '用户', '重复']],
+    ['visual-refinement', ['卡片', '品牌色', '状态', '居中', '可读', '空状态', '主题', '组件']],
+    ['interaction-design', ['滚动', '焦点', '加载', '刷新', '可逆', '横向', '公式', '浮层']],
+  ];
+  for (const [index, [owner, topics]] of groups.entries()) {
+    const text = await fs.readFile(path.join(skills, 'open-vibecoding-' + owner, 'SKILL.md'), 'utf8');
+    const rows = [...text.matchAll(/^\| (\d{2}) \| (.+)$/gm)];
+    assert.deepEqual(rows.map(row => Number(row[1])), topics.map((_, i) => index * 8 + i + 1), owner);
+    topics.forEach((topic, i) => assert.ok(rows[i][2].includes(topic), owner + ' ' + topic));
+    if (index === 0) assert.match(rows[0][2], /副标题.*句号.*问号.*正文/);
+  }
+  const cases = (await sources()).get('open-vibecoding-test-strategy').cases;
+  for (const id of ['media-preview', 'password-visibility', 'comparable-periods', 'recommendation-evidence', 'brand-motion']) {
+    assert.ok(cases.some(entry => entry.id === id), id);
+  }
+});
