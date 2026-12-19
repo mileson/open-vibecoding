@@ -13,7 +13,7 @@ Use it in an existing repository with Codex, Claude Code, Cursor, or Gemini CLI.
 You’ll need Node.js 20.19 or later and a coding agent you already use. Run these commands in your project directory.
 
 ```sh
-npm install -g https://github.com/mileson/open-vibecoding/releases/download/v0.4.8/open-vibecoding-0.4.8.tgz
+npm install -g https://github.com/mileson/open-vibecoding/releases/download/v0.4.9/open-vibecoding-0.4.9.tgz
 open-vibecoding init .
 ```
 
@@ -29,6 +29,7 @@ The agent uses the project guidance to find skills that fit the task. On an exis
 | --- | --- |
 | Decide which part of sign-up to improve first | A user problem, supporting evidence, and a direction you can test |
 | Add a screen to an existing product | A design or implementation consistent with the product, with visual comparisons |
+| Make dialogs consistent | Check subtitles, actions, and feedback across entry points and supported languages |
 | Build a feature or diagnose a bug | Code changes, key decisions, and verification results |
 | Validate a form, menu, or cross-platform flow | Test cases, actual run results, and evidence you can review |
 | Give the agent existing project guidance | Citations with local line numbers or links to the original Feishu Wiki documents |

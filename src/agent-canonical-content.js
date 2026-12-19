@@ -4,6 +4,7 @@
 export const CANONICAL_SKILLS = [
   { id: 'open-vibecoding-payment-notification', sourceSkill: 'open-vibecoding-payment-notification' },
   { id: 'open-vibecoding-visual-refinement', sourceSkill: 'open-vibecoding-visual-refinement' },
+  { id: 'open-vibecoding-ui-copywriting', sourceSkill: 'open-vibecoding-ui-copywriting' },
   { id: 'open-vibecoding-public-content-boundary', sourceSkill: 'open-vibecoding-public-content-boundary' },
   { id: 'open-vibecoding-design-context', sourceSkill: 'open-vibecoding-design-context' },
   {

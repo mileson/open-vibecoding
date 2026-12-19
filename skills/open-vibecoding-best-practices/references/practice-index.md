@@ -5,6 +5,7 @@
 | 用户面临的情况 | 可以复用的方法 | 方法维护位置 |
 | --- | --- | --- |
 | AI 实现虽然能运行，但重复、复杂度和测试盲区不断增加 | 三阶段完成代码变更，组合 Crapper、Dryer、Mutator；工具资产保留在对应项目 | open-vibecoding-code-quality 及三个独立检查能力 |
+| 界面文字含糊、短副标题标点不统一或按钮与结果不符 | 按控件角色、动作和语言检查同类入口 | open-vibecoding-ui-copywriting |
 | 界面显得杂乱，或精修时容易只换皮肤、牺牲可读性与业务含义 | 按任务整理视觉层级、对齐、空间、字体、色彩与图标，用实际尺寸和状态验证 | open-vibecoding-visual-refinement |
 | 支付后希望收到业务通知，或想选择一套飞书收款卡片 | 复用项目发送通道，按可信支付事件通知，选定模板后复制到业务项目并保留定制 | open-vibecoding-payment-notification |
 | 新界面方向未确定 | 基于同一现有截图比较三种有实质差异的方向 | open-vibecoding-visual-direction-review |
@@ -43,3 +44,8 @@
 | 指令与 Skill 的贡献 | `open-vibecoding-benchmark-router` | `context-attribution` |
 | 运动轨迹与帧间隔 | `open-vibecoding-visual-refinement` | `motion-continuity` |
 | 嵌套操作后的任务连续性 | `open-vibecoding-interaction-design` | `nested-continuity` |
+| 图片与视频预览 | `open-vibecoding-test-strategy` | `media-preview` |
+| 密码输入与独立显隐 | `open-vibecoding-test-strategy` | `password-visibility` |
+| 同期数据与明细跳转 | `open-vibecoding-test-strategy` | `comparable-periods` |
+| AI 推荐理由与洞察 | `open-vibecoding-test-strategy` | `recommendation-evidence` |
+| 品牌动效与任务状态 | `open-vibecoding-test-strategy` | `brand-motion` |
