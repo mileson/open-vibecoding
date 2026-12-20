@@ -49,3 +49,9 @@
 | 同期数据与明细跳转 | `open-vibecoding-test-strategy` | `comparable-periods` |
 | AI 推荐理由与洞察 | `open-vibecoding-test-strategy` | `recommendation-evidence` |
 | 品牌动效与任务状态 | `open-vibecoding-test-strategy` | `brand-motion` |
+| 组合输入与快捷键归属 | `open-vibecoding-interaction-design` | `input-action-ownership` |
+| 其他入口完成后的执行前复核 | `open-vibecoding-feature-implementation` | `external-completion` |
+| 产物的实际执行路径 | `open-vibecoding-acceptance-verification` | `execution-path` |
+| 延迟任务的身份归属 | `open-vibecoding-feature-implementation` | `deferred-work-ownership` |
+| 用事前预测评估准确度 | `open-vibecoding-product-data-analysis` | `forecast-evaluation` |
+| 停用重复服务前核对覆盖 | `open-vibecoding-resource-efficiency` | `redundant-service-coverage` |
